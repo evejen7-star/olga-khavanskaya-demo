@@ -14,7 +14,8 @@ a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,
 /* Keep paragraph colors paired with their section backgrounds in embedded previews. */
 main section.band:not(.dark) p{color:#24374c!important}
 main section.dark p{color:#f5f8ff!important}
-.topbar{border-bottom:1px solid var(--line);background:#fff}.topbar .wrap,.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-block:1.15rem}.brand{font-weight:bold;text-decoration:none}.nav{display:flex;gap:clamp(.65rem,2.1vw,1.8rem);flex-wrap:wrap}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+html{scroll-padding-top:var(--header-offset,76px)}
+.topbar{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:#fff}.topbar .wrap,.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-block:1.15rem}.brand{font-weight:bold;text-decoration:none}.nav{display:flex;gap:clamp(.65rem,2.1vw,1.8rem);flex-wrap:wrap}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
 .hero{padding-block:clamp(3.5rem,9vw,8rem)}.hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}.hero p{margin-top:1.35rem;max-width:52ch}.hero .name{margin:0 0 1.15rem;color:var(--accent);font-weight:bold}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.9rem}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1rem;border:1px solid transparent;background:var(--navy);color:#fff;text-decoration:none;font:inherit;cursor:pointer}.button:hover{background:#284465}.dark .button{background:var(--accent);color:var(--navy)}.dark .button:hover{background:white}.dark .outline{background:transparent;color:#fff;border-color:#7892af}.dark .outline:hover{background:#27415f}
 .portrait{margin:0;min-width:0}.hero-image{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid #506783}@media(max-width:850px){.hero-image{aspect-ratio:16/9;max-height:22rem}}
@@ -144,6 +145,12 @@ form{padding:1.35rem;background:#fff;border:1px solid var(--line);margin-top:1.5
   <nav class="nav" aria-label="Ссылки в подвале"><a href="#formats">Сотрудничество</a><a href="#contact">Контакты</a><a href="https://olgakhavanskaya.com/privacy/" target="_blank" rel="noopener">Политика обработки персональных данных</a></nav>
 </div></footer>
 <script>
+const header = document.querySelector('.topbar');
+function updateHeaderOffset() {
+  document.documentElement.style.setProperty('--header-offset', (header.offsetHeight + 12) + 'px');
+}
+updateHeaderOffset();
+new ResizeObserver(updateHeaderOffset).observe(header);
 const pages = [...document.querySelectorAll('[data-page]')];
 function showPage(moveFocus = false) {
   const anchor = location.hash.slice(1) || 'home';
